@@ -1,0 +1,15 @@
+{
+  "best_variant": "Top 10% EW",
+  "gross_sharpe": 1.203,
+  "net_sharpe_base_case": 1.132,
+  "net_sharpe_high_cost": 1.062,
+  "rebalance_frequency": "quarterly (matches 3-month prediction horizon)",
+  "avg_turnover_per_rebalance": "78.3%",
+  "benchmark_sharpe": 0.792,
+  "key_finding": "Top 10% equal-weighted long-only portfolio, built on RF+LightGBM ensemble ranking, outperforms the passive equal-weighted eligible universe at every cost assumption tested (15/30/60bps round-trip), with net Sharpe remaining above 1.0 even in the high-cost scenario.",
+  "caveats": [
+    "High turnover (~78% per quarter, ~300%+ annualized) means results are sensitive to cost assumptions, though strategy survives all tested scenarios",
+    "Top-10%-pick concentration check: 437 unique tickers picked across 53 periods, no evidence of survivorship-driven concentration in a small fund set",
+    "Universe size varies significantly over time (39 to 542 funds per month) \u2014 early-period portfolios formed from a much smaller eligible set"
+  ]
+}

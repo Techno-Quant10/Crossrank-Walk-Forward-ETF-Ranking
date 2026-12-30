@@ -1,0 +1,16 @@
+{
+  "version": "V1 (price-only features)",
+  "features": [
+    "mom_1m",
+    "mom_3m",
+    "mom_6m",
+    "mom_12m",
+    "realized_vol",
+    "max_drawdown_12m"
+  ],
+  "n_folds": 54,
+  "mean_ic": -0.016837644149653653,
+  "ic_std": 0.1108753272918088,
+  "t_stat": -1.115946287905753,
+  "p_value": 0.26947926509508424
+}

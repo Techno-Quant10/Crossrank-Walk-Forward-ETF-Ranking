@@ -1,0 +1,33 @@
+{
+  "version": "V2 (price + macro features)",
+  "features": [
+    "mom_1m",
+    "mom_3m",
+    "mom_6m",
+    "mom_12m",
+    "realized_vol",
+    "max_drawdown_12m",
+    "uk_rate",
+    "uk_gilt_10y",
+    "gbpusd",
+    "vix"
+  ],
+  "n_folds": 54,
+  "mean_ic": 0.0030900928717716536,
+  "ic_std": 0.13526727945016914,
+  "t_stat": 0.16787099195945165,
+  "p_value": 0.8673237116513205,
+  "feature_importance_last_fold": {
+    "mom_1m": 384,
+    "mom_3m": 286,
+    "vix": 273,
+    "mom_12m": 250,
+    "uk_gilt_10y": 248,
+    "realized_vol": 245,
+    "max_drawdown_12m": 234,
+    "gbpusd": 226,
+    "mom_6m": 225,
+    "uk_rate": 137
+  },
+  "conclusion": "Macro features receive substantial model importance (vix, uk_gilt_10y, gbpusd comparable to price features) but do not produce statistically significant improvement in monthly cross-sectional rank IC vs V1."
+}

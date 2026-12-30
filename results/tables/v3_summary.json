@@ -1,0 +1,21 @@
+{
+  "version": "V3 (3-month horizon, price + macro features, LightGBM)",
+  "features": [
+    "mom_1m",
+    "mom_3m",
+    "mom_6m",
+    "mom_12m",
+    "realized_vol",
+    "max_drawdown_12m",
+    "uk_rate",
+    "uk_gilt_10y",
+    "gbpusd",
+    "vix"
+  ],
+  "n_folds": 54,
+  "mean_ic": 0.03769069680901939,
+  "newey_west_t_stat": 2.4041229616304736,
+  "newey_west_p_value": 0.01621131941718252,
+  "pct_folds_positive": 0.6666666666666666,
+  "conclusion": "Statistically significant (NW p=0.016) cross-sectional ranking signal at 3-month horizon, not present at 1-month. Two large negative outlier folds (2022-09, 2023-09) coincide with rate-hiking/bond-stress periods \u2014 flagged for regime analysis."
+}

@@ -1,0 +1,5 @@
+{
+  "train_window": "Tested 24/36/60mo \u2014 signal robust across all (p<0.03 each), 36mo strongest (p=0.0012)",
+  "portfolio_size": "Sharpe peaks cleanly at Top 10% (1.203), smooth decline on both sides \u2014 not an isolated spike",
+  "rebalance_frequency": "Only quarterly (matching 3m prediction horizon) rigorously tested. Monthly overlapping rebalancing was attempted but requires tranche-level single-month return accounting not yet implemented; deferred as a documented limitation rather than reporting an unreliable figure."
+}

@@ -1,0 +1,33 @@
+{
+  "vol_regime": {
+    "port_ret": {
+      "High Vol": 0.0733103952484448,
+      "Low Vol": 0.02589229115676797
+    },
+    "bench_ret": {
+      "High Vol": 0.041091579718276136,
+      "Low Vol": 0.011990221484925135
+    }
+  },
+  "rate_regime": {
+    "port_ret": {
+      "Falling Rates": 0.05406244750610409,
+      "Rising Rates": 0.03291693647849858
+    },
+    "bench_ret": {
+      "Falling Rates": 0.03497785428090382,
+      "Rising Rates": 0.011212899575432351
+    }
+  },
+  "covid_period": {
+    "port_ret": {
+      "false": 0.037350707944535114,
+      "true": 0.13523333727460227
+    },
+    "bench_ret": {
+      "false": 0.01842174930606608,
+      "true": 0.08910669327713243
+    }
+  },
+  "key_finding": "Strategy outperforms passive benchmark across every tested regime (high/low vol, rising/falling rates), with no regime where the edge disappears. COVID-period result (n=3) is directionally consistent but too small a sample for statistical confidence."
+}

@@ -1,0 +1,32 @@
+{
+  "V1_price_only_1m": {
+    "mean_ic": -0.016837644149653653,
+    "p_value": 0.26947926509508424
+  },
+  "V2_price_macro_1m": {
+    "mean_ic": 0.0030900928717716536,
+    "p_value": 0.8673237116513205
+  },
+  "V3_price_macro_3m_LightGBM": {
+    "mean_ic": 0.03769069680901939,
+    "nw_p_value": 0.01621131941718252
+  },
+  "V3_price_macro_3m_LR": {
+    "mean_ic": -0.04680042544755767,
+    "nw_p_value": 0.043274147985331295
+  },
+  "V3_price_macro_3m_RF": {
+    "mean_ic": 0.04246860636529945,
+    "nw_p_value": 0.010410730053167198
+  },
+  "best_model": "Ensemble (RF + LightGBM, rank-averaged), 3-month horizon, price+macro features",
+  "key_finding": "No signal detected at 1-month horizon (price-only or +macro). At 3-month horizon, tree-based models (RF, LightGBM) show statistically significant positive rank IC after Newey-West adjustment for serial correlation; Linear Regression shows significant NEGATIVE IC, indicating the signal is nonlinear. A rank-averaged ensemble of RF+LightGBM outperforms either model alone (IC=0.044, NW p=0.005), while including LR in the ensemble degrades it (IC=0.019, p=0.32), confirming LR's negative signal is destructive rather than diversifying.",
+  "V3_ensemble_RF_LightGBM": {
+    "mean_ic": 0.04376834539945414,
+    "nw_p_value": 0.005311436779847318
+  },
+  "V3_ensemble_all3": {
+    "mean_ic": 0.01869082390999112,
+    "nw_p_value": 0.31776980723748693
+  }
+}

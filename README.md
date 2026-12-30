@@ -234,10 +234,6 @@ The two studies are not directly comparable in magnitude, for several defensible
 
 ```
 CrossRank/
-├── src/                          # Reusable, checkpointed pipeline code
-│   ├── config.py                 # Central configuration (parameters, ticker lists)
-│   ├── framework.py              # Step/CheckpointManager base classes
-│   └── universe.py               # Universe audit and data collection logic
 ├── notebooks/
 │   ├── 01_universe_data.ipynb        # Universe sourcing, price data collection, cleaning
 │   ├── 02_universe_filtering.ipynb   # Equity-like and liquidity filtering
