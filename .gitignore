@@ -1,0 +1,9 @@
+# Unzipped data (too large for GitHub)
+data/processed/uk_etf_prices.csv
+data/processed/uk_etf_monthly_panel.csv
+data/processed/uk_etf_eligible_panel.csv
+data/processed/uk_etf_targets.csv
+data/processed/uk_etf_metadata.csv
+
+__pycache__/
+.ipynb_checkpoints/
