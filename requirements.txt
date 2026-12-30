@@ -1,0 +1,11 @@
+pandas
+numpy
+yfinance
+lightgbm
+scikit-learn
+scipy
+statsmodels
+pandas-datareader
+justetf-scraping
+matplotlib
+jupyterlab

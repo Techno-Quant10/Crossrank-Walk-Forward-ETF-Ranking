@@ -122,6 +122,8 @@ Models were trained and evaluated using rolling walk-forward validation: a 36-mo
 
 ### 5.1 Signal Discovery (V1 → V2 → V3)
 
+![Signal discovery across model versions](results/charts/06_ic_progression.png)
+
 The project followed a staged build, testing the simplest hypothesis first and only adding complexity where justified:
 
 | Version | Features | Horizon | Mean IC | Statistical significance |
@@ -133,6 +135,8 @@ The project followed a staged build, testing the simplest hypothesis first and o
 **No statistically significant ranking signal was found at the 1-month horizon**, with either feature set. This is reported as a genuine finding, not a failure — a credible null result is more valuable than a forced positive one. A real, statistically robust signal emerged only once the prediction horizon was extended to 3 months, consistent with the intuition that monthly fund returns are dominated by short-term noise that washes out over a slightly longer window.
 
 ### 5.2 Model Comparison
+
+![Model comparison at the 3-month horizon](results/charts/02_model_comparison.png)
 
 At the 3-month horizon, four model types were tested, following the original study's design (Linear Regression, Random Forest, LightGBM, and an ensemble):
 
@@ -148,9 +152,13 @@ Two findings stand out. First, **the signal is non-linear**: Linear Regression d
 
 ### 5.3 Feature Importance
 
+![Feature importance](results/charts/07_feature_importance.png)
+
 The single most important feature for both LightGBM and Random Forest is the **UK 10-year gilt yield**, ahead of every price-based momentum or volatility feature. This echoes a core finding from the original study, in which macroeconomic variables (growth score, money supply growth, market stress score) dominated feature importance ahead of price momentum — suggesting that, in both studies, the model is partly learning to time the macro regime, not purely picking individual winning funds.
 
 ### 5.4 Portfolio Construction
+
+![Top 10% portfolio against benchmarks, gross of costs](results/charts/01b_equity_curve_with_ftse.png)
 
 Using the validated 3-month ensemble signal, several long-only portfolio construction methods were tested on a quarterly rebalancing schedule (matching the 3-month prediction horizon exactly, avoiding any ambiguity about overlapping holding periods):
 
@@ -169,6 +177,8 @@ Portfolio size was further tested across a wider range (Top 5%, 10%, 15%, 20%, 3
 
 ### 5.5 Transaction Costs
 
+![Sharpe ratio after trading costs](results/charts/03_cost_sensitivity.png)
+
 A strategy with a genuine but modest statistical edge is exactly the kind of result that can be eliminated entirely by realistic trading costs — so this was tested explicitly, rather than only reporting an idealised gross return.
 
 Average portfolio turnover was approximately **78% per quarterly rebalance** (roughly 300%+ annualised). Three cost scenarios were tested, reflecting the realistic range of bid/ask spreads and brokerage costs across UK-listed ETFs of varying liquidity (note: most UK-listed ETFs are UCITS funds domiciled in Ireland or Luxembourg, and are therefore exempt from UK Stamp Duty Reserve Tax, which does not apply here):
@@ -184,11 +194,15 @@ The strategy's net Sharpe ratio remains above 1.0 in every cost scenario tested,
 
 ### 5.6 Regime Analysis
 
+![Performance by volatility and rate regime](results/charts/05_regime_breakdown.png)
+
 Performance was broken out across different market environments to check whether the strategy's edge is concentrated in a specific regime (which would be an important caveat) or genuinely broad-based:
 
 The strategy outperformed the passive benchmark in **every regime tested**: high and low volatility periods (classified by VIX relative to its own historical median), rising and falling UK interest rate environments (classified by the 6-month change in the 10-year gilt yield), and — directionally, though with too small a sample to draw firm statistical conclusions (n = 3 quarters) — during the 2020 COVID period. No regime was found in which the edge disappeared or reversed.
 
 ### 5.7 Robustness Testing
+
+![Sharpe ratio by portfolio size](results/charts/04_portfolio_size_sensitivity.png)
 
 Two core modelling assumptions were stress-tested to check the result was not fragile to arbitrary design choices:
 
@@ -241,9 +255,11 @@ CrossRank/
 │   ├── 04_walk_forward_model.ipynb   # Walk-forward model training and comparison
 │   ├── 05_portfolio_construction.ipynb  # Portfolio construction, costs, regime, robustness
 │   └── 06_final_report.ipynb         # Chart generation for this report
+├── data/processed/               # Features, targets and out-of-sample predictions (no raw prices)
 ├── results/
 │   ├── charts/                   # All figures referenced in this document
 │   └── tables/                   # Underlying result tables (CSV/JSON)
+├── requirements.txt
 └── README.md                     # This document
 ```
 
