@@ -6,6 +6,6 @@ scikit-learn
 scipy
 statsmodels
 pandas-datareader
-justetf-scraping
+justetf-scraping @ https://github.com/druzsan/justetf-scraping/archive/refs/heads/main.zip
 matplotlib
 jupyterlab
